@@ -35,15 +35,7 @@ async function senaryo(ad, girisli) {
   await sayfa.route("**/*", r => { const u = new URL(r.request().url()); return u.hostname === "localhost" || u.hostname === "127.0.0.1" ? r.continue() : r.fulfill({ status: 200, contentType: "text/plain", body: "" }); });
   await sayfa.goto(`http://localhost:${port}/`, { waitUntil: "load" });
   await sayfa.waitForTimeout(1200);
-  let hub = null;
   if (girisli) {
-    /* Girişten sonra doğrudan İş Formları açılır; ızgara düğmesi uygulamalar ekranını açar, İş Formları kartı geri döner */
-    const ilk = await sayfa.evaluate(() => ({ hub: getComputedStyle(document.getElementById("hubEkrani")).display, app: getComputedStyle(document.getElementById("mainApp")).display }));
-    await sayfa.click("#btnServisSaha"); await sayfa.waitForTimeout(300);
-    hub = await sayfa.evaluate(() => ({ gorunur: getComputedStyle(document.getElementById("hubEkrani")).display, kart: document.querySelectorAll("#ssListe .ss-kart").length,
-      isFormlari: !!document.querySelector('#ssListe [data-uyg="is-formlari"]') }));
-    hub.ilk = ilk;
-    await sayfa.click('#ssListe [data-uyg="is-formlari"]'); await sayfa.waitForTimeout(300);
     for (const n of await sayfa.$$(".nav-item")) { await n.click().catch(() => {}); await sayfa.waitForTimeout(200); }
     await sayfa.fill("#aiSoru", "merhaba").catch(() => {});
     await sayfa.fill("#aramaKutusu", "test").catch(() => {});
@@ -53,7 +45,7 @@ async function senaryo(ad, girisli) {
     akis: document.getElementById("canliAkanlar").textContent, bakim: document.getElementById("yaklasanKart").textContent }));
   await sayfa.close();
   assert.deepEqual(hatalar, [], `${ad}: konsol hataları`);
-  return { ...gorunur, hub };
+  return gorunur;
 }
 
 try {
@@ -62,9 +54,6 @@ try {
   assert.equal(anon.ana, "none", "oturumsuz: ana uygulama gizli olmalı");
   const auth = await senaryo("oturumlu", true);
   assert.equal(auth.giris, "none", "oturumlu: giriş ekranı gizlenmeli");
-  assert.deepEqual(auth.hub.ilk, { hub: "none", app: "block" }, "oturumlu: girişte doğrudan İş Formları açılmalı");
-  assert.equal(auth.hub.gorunur, "block", "ızgara düğmesi uygulamalar ekranını açmalı");
-  assert.ok(auth.hub.kart >= 9 && auth.hub.isFormlari, "ana ekranda İş Formları dahil tüm uygulama kartları olmalı");
   assert.notEqual(auth.ana, "none", "oturumlu: ana uygulama görünmeli");
   // Gerileme: kesme işareti ve ters bölü olduğu gibi görünmeli (eskiden "Ali\\'nin" çıkıyordu)
   assert.match(auth.akis, /ALİ'NİN SERASI/, "akış: firma adı kesme işaretiyle görünmeli");

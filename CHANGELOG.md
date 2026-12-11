@@ -2,9 +2,7 @@
 
 ## Servis Saha
 - Uygulamanın adı **Servis Saha** oldu (telefonda ikonun altında "Servis Saha").
-- Uygulama seçici ekran (İş Formları üst barındaki ızgara düğmesiyle açılır; giriş yapınca doğrudan İş Formları gelir): İş Formları, Proje Takip, Saha Raporu, Brülör Kontrol, Brülör Takip,
-  Adam Saat, Harcama Formu, İş Takip, Ürün Kılavuzları; eski Brülör Kontrol V18 "Eski sürümler" altında.
-- Uygulamalar ekranı `#uygulamalar` adresinde açılır; telefonun geri tuşu ya da İş Formları kartı geri döner.
+- Kısa süre eklenen uygulama seçici ekran (diğer ENORPA uygulamalarına geçiş) kaldırıldı; giriş yapınca İş Formları açılır.
 
 ## Yayınlanmamış — Supabase'e geçiş
 - Arka uç Firebase'den Supabase'e taşındı (Auth, Postgres + RLS, Storage, Realtime); `src/veri/` Firestore benzeri API'yi koruyarak çağrı yerlerini değiştirmeden geçişi sağlar.
