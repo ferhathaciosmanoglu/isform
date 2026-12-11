@@ -26,7 +26,7 @@ const ENORPA_LOGO_YAZISIZ_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 export const FORM_BILGI = { dokumanNo: "S-FOR-001", yayinTarihi: "20.04.2017", revizyonNo: "002", revizyonTarihi: "09.05.2023" };
 
 /* Müşteriye kullanım bilgilendirmesi: tüm kazanlar için genel maddeler. Açıklama kutusunun altında küçük, gri;
-   müşteri imzasının üstünde onay cümlesi (imza ile kabul edilir). Metin değişirse form revizyonu da güncellenmelidir (FORM_BILGI). */
+   yalnızca formun son sayfasında basılır. Metin değişirse form revizyonu da güncellenmelidir (FORM_BILGI). */
 export const KULLANIM_BILGILENDIRMESI = {
   baslik: "Kazanınızın uzun ömürlü ve verimli çalışması için",
   maddeler: [
@@ -44,8 +44,7 @@ export const KULLANIM_BILGILENDIRMESI = {
     "Kazanı en az 70 °C'de çalıştırın. Daha düşük sıcaklıkta kazan içinde yoğuşma (terleme) oluşur ve zamanla korozyona yol açar.",
     "Kazana yetkisiz kişilerin müdahale etmesine izin vermeyin."
   ],
-  not: "Bu maddelere uyulmaması durumunda oluşan arızalar garanti kapsamı dışındadır.",
-  onay: "Kullanım bilgilendirmesini okudum ve kabul ediyorum."
+  not: "Bu maddelere uyulmaması durumunda oluşan arızalar garanti kapsamı dışındadır."
 };
 
 export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
@@ -63,7 +62,6 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
     <div class="kb-sutunlar"><div>${K.maddeler.slice(0, yari).map((m, i) => madde(m, i)).join("")}</div><div>${K.maddeler.slice(yari).map((m, i) => madde(m, i + yari)).join("")}</div></div>
     <div class="kb-not">${esc(K.not)}</div>
   </div>` : "";
-  const kbOnay = sonSayfa ? `<div class="kb-onay">${esc(K.onay)}</div>` : "";
   const alan = (etiket, deger) => `<td class="fl"><div class="fx"><span>${etiket}</span><span class="fd">${kir(deger)}</span></div></td>`;
 
   return `<div class="pf"><style>
@@ -106,7 +104,6 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
 .pf .kb-m i{flex:0 0 11px;width:11px;height:11px;box-sizing:border-box;margin-top:0;border-radius:50%;border:.8px solid #b5b5b5;background:#fff;color:#6f6f6f;font-style:normal;font-size:6.2px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .pf .kb-m span{flex:1 1 auto;min-width:0}
 .pf .kb-not{margin-top:3px;padding-left:16px;color:#6a6a6a;font-weight:400}
-.pf .kb-onay{margin:5px 10px 0;font-size:7.8px;line-height:1.25;color:#6a6a6a;font-style:italic;text-align:center}
 .pf .bx2{border:1.5px solid #444;border-radius:0 0 15px 15px;display:flex;flex-direction:column;min-height:122px}
 .pf .sg{display:flex;flex:1 1 auto}
 .pf .sg > div{flex:1 1 0;min-width:0;text-align:center;padding:8px 6px 0;color:#333;font-size:11.5px;line-height:1.35}
@@ -184,7 +181,7 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   <div class="sg">
     <div>Servis Sorumlusu<br>Ad, Soyad, İmza<div class="v">${kir(d.sorumlu)}</div><div class="imza-alan">${d.imzaSorumlu ? `<img src="${d.imzaSorumlu}" alt="">` : ""}</div></div>
     <div>Tarih<div class="v">${tr}</div></div>
-    <div>Müşteri / Firma<br>Ad, Soyad, Tarih, İmza<div class="v">${kir(d.musteri)}</div>${kbOnay}<div class="imza-alan">${d.imza ? `<img src="${d.imza}" alt="">` : ""}</div></div>
+    <div>Müşteri / Firma<br>Ad, Soyad, Tarih, İmza<div class="v">${kir(d.musteri)}</div><div class="imza-alan">${d.imza ? `<img src="${d.imza}" alt="">` : ""}</div></div>
   </div>
   <div class="ft">
     <img src="${ENORPA_LOGO_YAZISIZ_URI}" style="width:92px;display:block" alt="">
