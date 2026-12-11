@@ -105,7 +105,7 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
 .pf .kb-m{display:flex;gap:5px;align-items:flex-start}
 .pf .kb-m i{flex:0 0 11px;width:11px;height:11px;box-sizing:border-box;margin-top:0;border-radius:50%;border:.8px solid #b5b5b5;background:#fff;color:#6f6f6f;font-style:normal;font-size:6.2px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
 .pf .kb-m span{flex:1 1 auto;min-width:0}
-.pf .kb-not{margin-top:5px;padding-top:4px;border-top:1px dashed #d6d6d6;text-align:center;color:#555;font-weight:600}
+.pf .kb-not{margin-top:3px;padding-left:16px;color:#6a6a6a;font-weight:400}
 .pf .kb-onay{margin:5px 10px 0;font-size:7.8px;line-height:1.25;color:#6a6a6a;font-style:italic;text-align:center}
 .pf .bx2{border:1.5px solid #444;border-radius:0 0 15px 15px;display:flex;flex-direction:column;min-height:122px}
 .pf .sg{display:flex;flex:1 1 auto}
