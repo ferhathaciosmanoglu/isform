@@ -25,6 +25,28 @@ const ENORPA_LOGO_YAZISIZ_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 /* Kalite belgesi bilgileri: form revize edildiğinde yalnızca burayı güncelleyin */
 export const FORM_BILGI = { dokumanNo: "S-FOR-001", yayinTarihi: "20.04.2017", revizyonNo: "002", revizyonTarihi: "09.05.2023" };
 
+/* Müşteriye kullanım bilgilendirmesi: tüm kazanlar için genel maddeler. Açıklama kutusunun altında küçük, gri;
+   yalnızca formun son sayfasında basılır. Metin değişirse form revizyonu da güncellenmelidir (FORM_BILGI). */
+export const KULLANIM_BILGILENDIRMESI = {
+  baslik: "Kazanınızın uzun ömürlü ve verimli çalışması için",
+  maddeler: [
+    "Kazanı etiketinde yazan basınç ve sıcaklık sınırlarının dışında çalıştırmayın.",
+    "Kazanı susuz, eksik suyla veya havası alınmamış tesisatla çalıştırmayın; kazan sıcakken içine su eklemeyin.",
+    "Su basıncını ve sıcaklığını her gün kontrol edin; değerleri ve sisteme eklenen suyu kazan işletme defterine yazın.",
+    "Tesisata yumuşatılmış su kullanın; kireç ve oksijen kazan ömrünü kısaltır.",
+    "Emniyet ventilinin ayarını değiştirmeyin, çıkışını kapatmayın.",
+    "Emniyet cihazlarını devre dışı bırakmayın; arızayı nedeni bulunmadan tekrar tekrar sıfırlamayın.",
+    "Kazan sıcakken veya basınç altındayken hiçbir kapağı açmayın.",
+    "Duman borularını düzenli temizletin; kirli borular yakıt tüketimini artırır.",
+    "Yoğuşma drenajlarını açık ve akar durumda tutun.",
+    "Su boşaltırken kazanın üstündeki havalığı açın; açılmazsa kazan vakuma girip hasar görebilir.",
+    "Kazan dairesini temiz ve havadar tutun; yanıcı malzeme bulundurmayın, yetkisiz kişileri içeri almayın.",
+    "Kazanı en az 70 °C'de çalıştırın. Daha düşük sıcaklıkta kazan içinde yoğuşma (terleme) oluşur ve zamanla korozyona yol açar.",
+    "Kazana yetkisiz kişilerin müdahale etmesine izin vermeyin."
+  ],
+  not: "Bu maddelere uyulmaması durumunda oluşan arızalar garanti kapsamı dışındadır."
+};
+
 export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   const ac = o.ac !== undefined ? o.ac : d.aciklama, fs = o.fs || 13, sayfa = o.sayfa || 1, toplam = o.toplam || 1;
   const tr = new Date(d.tarih + "T12:00:00").toLocaleDateString("tr-TR");
@@ -32,6 +54,14 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   const kutuHTML = on => `<i class="b">${on ? "✕" : ""}</i>`;
   const cihazSatir = a => `<tr>${a.map(x => `<td class="ck">${esc(x)} ${kutuHTML(d.cihaz.includes(x))}</td>`).join("")}</tr>`;
   const servisHucre = x => `<td class="ck sr">${x} ${kutuHTML(d.servis.includes(x))}</td>`;
+  const K = KULLANIM_BILGILENDIRMESI, sonSayfa = sayfa === toplam;
+  const madde = (m, i) => `<div class="kb-m"><i>${i + 1}</i><span>${esc(m)}</span></div>`;
+  const yari = Math.ceil(K.maddeler.length / 2);
+  const kb = sonSayfa ? `<div class="kb">
+    <div class="kb-bas"><span>KULLANIM BİLGİLENDİRMESİ</span><em>${esc(K.baslik)}</em></div>
+    <div class="kb-sutunlar"><div>${K.maddeler.slice(0, yari).map((m, i) => madde(m, i)).join("")}</div><div>${K.maddeler.slice(yari).map((m, i) => madde(m, i + yari)).join("")}</div></div>
+    <div class="kb-not">${esc(K.not)}</div>
+  </div>` : "";
   const alan = (etiket, deger) => `<td class="fl"><div class="fx"><span>${etiket}</span><span class="fd">${kir(deger)}</span></div></td>`;
 
   return `<div class="pf"><style>
@@ -64,6 +94,16 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
 .pf .grid-kutu{flex:1 1 0;min-height:80px;display:flex;flex-direction:column;border:1.5px solid #444;overflow:hidden}
 .pf .grid-kutu .bh{flex:0 0 auto}
 .pf .grid{flex:1 1 0;min-height:60px;overflow:hidden;padding:4px 10px;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;line-height:20px;color:#111;background-color:#fff;background-image:linear-gradient(#e2e2e2 1px,transparent 1px),linear-gradient(90deg,#ececec 1px,transparent 1px);background-size:10px 10px;background-position:0 3px}
+.pf .kb{flex:0 0 auto;border-top:1px solid #c9c9c9;background:#f8f8f7;padding:6px 12px 7px;color:#5f5f5f;font-size:7.4px;line-height:1.35}
+.pf .kb-bas{display:flex;align-items:baseline;gap:8px;padding-bottom:4px;margin-bottom:5px;border-bottom:1px solid #e2e2e2}
+.pf .kb-bas span{font-size:7.4px;font-weight:700;letter-spacing:.6px;color:#4a4a4a}
+.pf .kb-bas em{font-style:normal;color:#8a8a8a;font-size:7.4px}
+.pf .kb-sutunlar{display:flex;gap:16px}
+.pf .kb-sutunlar > div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pf .kb-m{display:flex;gap:5px;align-items:flex-start}
+.pf .kb-m i{flex:0 0 11px;width:11px;height:11px;box-sizing:border-box;margin-top:0;border-radius:50%;border:.8px solid #b5b5b5;background:#fff;color:#6f6f6f;font-style:normal;font-size:6.2px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.pf .kb-m span{flex:1 1 auto;min-width:0}
+.pf .kb-not{margin-top:3px;padding-left:16px;color:#6a6a6a;font-weight:400}
 .pf .bx2{border:1.5px solid #444;border-radius:0 0 15px 15px;display:flex;flex-direction:column;min-height:122px}
 .pf .sg{display:flex;flex:1 1 auto}
 .pf .sg > div{flex:1 1 0;min-width:0;text-align:center;padding:8px 6px 0;color:#333;font-size:11.5px;line-height:1.35}
@@ -126,7 +166,7 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   </table>
 </div>
 
-<div class="grid-kutu sec"><div class="bh">Yapılan İşlemler / Açıklama</div><div class="grid" style="font-size:${fs}px">${kir(ac, 16)}</div></div>
+<div class="grid-kutu sec"><div class="bh">Yapılan İşlemler / Açıklama</div><div class="grid" style="font-size:${fs}px">${kir(ac, 16)}</div>${kb}</div>
 
 <div class="bx sec">
   <div class="bh">Personeller</div>
