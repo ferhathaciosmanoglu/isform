@@ -15,4 +15,5 @@ export async function signInWithEmailAndPassword() {
   bildir(); return { user: auth.currentUser };
 }
 export async function signOut() { auth.currentUser = null; try { sessionStorage.removeItem("demo_oturum"); } catch { /* yok */ } bildir(); }
+export async function sifreDegistir(eposta, mevcut, yeni) { await signInWithEmailAndPassword(); return { eposta, mevcut, yeni }; }
 export async function sendPasswordResetEmail() { await new Promise(r => setTimeout(r, 300)); }

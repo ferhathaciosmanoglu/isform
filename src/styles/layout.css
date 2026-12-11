@@ -10,7 +10,7 @@
 .login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);background:var(--surface)}
 
 /* Sifre Sifirlama Modali */
-#resetPasswordModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:2000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(5px); }
+#resetPasswordModal, #sifreDegistirModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:2000; justify-content:center; align-items:center; padding:20px; backdrop-filter:blur(5px); }
 .reset-card { background:var(--surface); padding:30px; border-radius:var(--r-lg); width:100%; max-width:400px; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
 
 /* Üst bar */
@@ -53,3 +53,10 @@ header{gap:8px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-
 .flt-alan input,.flt-alan select{display:block;width:100%;min-width:0;max-width:100%;margin-top:4px;padding:10px;min-height:44px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text-main);font-size:1rem;-webkit-appearance:none;appearance:none}
 .flt-alan select{background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
 .flt-alan input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+
+/* Giriş ekranı: Şifremi unuttum · Şifreyi değiştir */
+.giris-baglantilar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:15px;font-size:.85rem;flex-wrap:wrap}
+.giris-baglantilar a{color:var(--primary);text-decoration:none;font-weight:600}
+.giris-baglantilar a:hover{text-decoration:underline}
+.giris-baglantilar span{color:var(--text-muted)}
+.sd-hata{color:var(--danger);font-size:.85rem;font-weight:600;margin:-4px 0 8px;text-align:center}
