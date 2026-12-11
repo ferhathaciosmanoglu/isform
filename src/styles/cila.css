@@ -206,7 +206,3 @@ button.btn.btn-ikincil:hover{border-color:var(--primary);color:var(--primary)}
 [data-theme="dark"] #loginScreen::before{opacity:.22}
 #loginScreen .login-card{position:relative;z-index:1}
 .login-card{box-shadow:0 24px 60px -24px rgba(31,29,27,.35)}
-
-/* İş formu oluştur: müşteri kullanım bilgilendirmesi onayı */
-.bilgilendirme-onay{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2);font-size:.85rem;line-height:1.4;cursor:pointer}
-.bilgilendirme-onay input{width:18px;height:18px;margin-top:1px;accent-color:var(--primary);flex:0 0 auto}

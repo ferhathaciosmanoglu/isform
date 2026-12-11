@@ -26,7 +26,7 @@ const ENORPA_LOGO_YAZISIZ_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA
 export const FORM_BILGI = { dokumanNo: "S-FOR-001", yayinTarihi: "20.04.2017", revizyonNo: "002", revizyonTarihi: "09.05.2023" };
 
 /* Müşteriye kullanım bilgilendirmesi: tüm kazanlar için genel maddeler. Açıklama kutusunun altında küçük, gri;
-   müşteri imzasının üstünde onay cümlesi. Metin değişirse form revizyonu da güncellenmelidir (FORM_BILGI). */
+   müşteri imzasının üstünde onay cümlesi (imza ile kabul edilir). Metin değişirse form revizyonu da güncellenmelidir (FORM_BILGI). */
 export const KULLANIM_BILGILENDIRMESI = {
   baslik: "Kazanınızın uzun ömürlü ve verimli çalışması için",
   maddeler: [
@@ -57,7 +57,7 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   const servisHucre = x => `<td class="ck sr">${x} ${kutuHTML(d.servis.includes(x))}</td>`;
   const K = KULLANIM_BILGILENDIRMESI, sonSayfa = sayfa === toplam;
   const kb = sonSayfa ? `<div class="kb"><b>${esc(K.baslik)}</b><div class="kb-liste">${K.maddeler.map((m, i) => `<div class="kb-m"><i>${i + 1}.</i><span>${esc(m)}</span></div>`).join("")}</div><div class="kb-not">${esc(K.not)}</div></div>` : "";
-  const kbOnay = sonSayfa ? `<div class="kb-onay">${kutuHTML(!!d.bilgilendirme)}<span>${esc(K.onay)}</span></div>` : "";
+  const kbOnay = sonSayfa ? `<div class="kb-onay">${esc(K.onay)}</div>` : "";
   const alan = (etiket, deger) => `<td class="fl"><div class="fx"><span>${etiket}</span><span class="fd">${kir(deger)}</span></div></td>`;
 
   return `<div class="pf"><style>
@@ -96,8 +96,7 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
 .pf .kb .kb-m{display:flex;gap:3px;break-inside:avoid;margin:0 0 1px}
 .pf .kb .kb-m i{flex:0 0 12px;font-style:normal;text-align:right;color:#888}
 .pf .kb .kb-not{margin-top:3px;font-style:italic;color:#777}
-.pf .kb-onay{display:flex;align-items:flex-start;gap:4px;justify-content:center;margin:5px 8px 0;font-size:8px;line-height:1.25;color:#555;text-align:left}
-.pf .kb-onay .b{width:10px;height:10px;font-size:8px;line-height:8px;flex:0 0 auto;margin-top:0}
+.pf .kb-onay{margin:5px 10px 0;font-size:8px;line-height:1.25;color:#666;font-style:italic;text-align:center}
 .pf .bx2{border:1.5px solid #444;border-radius:0 0 15px 15px;display:flex;flex-direction:column;min-height:122px}
 .pf .sg{display:flex;flex:1 1 auto}
 .pf .sg > div{flex:1 1 0;min-width:0;text-align:center;padding:8px 6px 0;color:#333;font-size:11.5px;line-height:1.35}
