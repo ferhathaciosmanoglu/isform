@@ -1,6 +1,7 @@
 export const auth = { currentUser: null };
 export const signInWithEmailAndPassword = async () => ({});
 export const sendPasswordResetEmail = async () => {};
+export const sifreDegistir = async () => {};
 export const signOut = async () => {};
 export const onAuthStateChanged = (auth, cb) => {
   const u = window.__FAKE_USER__ || null;

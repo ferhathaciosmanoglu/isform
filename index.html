@@ -42,7 +42,9 @@
       <input type="email" id="loginEmail" placeholder="E-posta adresi" required autocomplete="email">
       <input type="password" id="loginPassword" placeholder="Şifre" required autocomplete="current-password">
       <button type="submit" id="loginBtn" class="btn btn-primary">Giriş yap</button>
-      <a href="#" id="forgotPasswordLink" style="display:block; margin-top:15px; color:var(--primary); font-size:0.85rem; text-decoration:none; font-weight:600;">Şifremi Unuttum</a>
+      <div class="giris-baglantilar">
+        <a href="#" id="forgotPasswordLink">Şifremi unuttum</a>
+      </div>
     </form>
     <p id="loginError" style="color:var(--danger);font-size:.85rem;margin-top:15px;display:none">Giriş başarısız. E-posta ve şifreyi kontrol edin.</p>
   </div>
@@ -61,6 +63,22 @@
             <button id="btnResetSend" class="btn btn-primary">Gönder</button>
         </div>
     </div>
+</div>
+
+<div id="sifreDegistirModal">
+    <form class="reset-card" id="sifreDegistirForm" autocomplete="on" novalidate>
+        <h3 style="margin-bottom:10px;text-align:center;font-weight:800;color:var(--text-main)">Şifreyi değiştir</h3>
+        <p style="font-size:.85rem;color:var(--text-muted);text-align:center;margin-bottom:20px"><b id="sdHesap" style="color:var(--text-main)"></b><br>Mevcut şifrenizi girin, ardından yeni şifrenizi iki kez yazın.</p>
+        <input type="email" id="sdEposta" autocomplete="username" hidden>
+        <div class="form-floating"><input type="password" id="sdMevcut" placeholder=" " required autocomplete="current-password"><label for="sdMevcut">Mevcut şifre</label></div>
+        <div class="form-floating"><input type="password" id="sdYeni" placeholder=" " required minlength="8" autocomplete="new-password"><label for="sdYeni">Yeni şifre (en az 8 karakter)</label></div>
+        <div class="form-floating"><input type="password" id="sdYeni2" placeholder=" " required minlength="8" autocomplete="new-password"><label for="sdYeni2">Yeni şifre (tekrar)</label></div>
+        <p id="sdHata" class="sd-hata" role="alert" hidden></p>
+        <div style="display:flex;gap:10px;margin-top:8px">
+            <button type="button" id="sdIptal" class="btn btn-ikincil">İptal</button>
+            <button type="submit" id="sdKaydet" class="btn btn-primary">Değiştir</button>
+        </div>
+    </form>
 </div>
 
 <div id="mainApp">
@@ -83,6 +101,7 @@
           <button class="optimize-btn mi" id="btnZiyaretIncele" style="display:none" title="AI'ın okuduğu personeli fotoğrafla karşılaştırıp düzeltin">Ziyaret okumalarını düzelt</button>
           <button class="optimize-btn mi" id="btnPersonel" style="display:none" title="Personel listesini yönet">Personel listesi</button>
           <button class="optimize-btn mi" id="btnKullanicilar" style="display:none" onclick="kullaniciPaneliAc()" title="Kullanıcılar ve yetkiler">Kullanıcılar ve yetkiler</button>
+          <button class="optimize-btn mi" id="btnSifreDegistir" title="Hesabınızın şifresini değiştirin">Şifreyi değiştir</button>
           <button class="logout-btn mi" id="logoutBtn">Çıkış yap</button>
         </div>
       </div>

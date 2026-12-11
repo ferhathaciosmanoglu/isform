@@ -1,4 +1,4 @@
-import { onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from "../veri/auth.js";
+import { onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, sifreDegistir } from "../veri/auth.js";
 import { doc, getDoc } from "../veri/firestore.js";
 import { state } from "./state.js";
 import { auth, db } from "../veri/init.js";
@@ -106,3 +106,41 @@ $("btnResetSend").addEventListener("click", () => {
 });
 
 disaridanKapat($("resetPasswordModal"), () => { $("resetPasswordModal").style.display = "none"; $("resetEmail").value = ""; });
+
+/* ===== Şifreyi değiştir (giriş yaptıktan sonra ⋯ menüsünden) ===== */
+const sdModal = $("sifreDegistirModal");
+const sdKapat = () => { sdModal.style.display = "none"; $("sifreDegistirForm").reset(); $("sdHata").hidden = true; };
+const sdHata = m => { $("sdHata").textContent = m; $("sdHata").hidden = false; };
+$("btnSifreDegistir").addEventListener("click", () => {
+  if (!state.aktifKullaniciMail) return;
+  $("sdEposta").value = state.aktifKullaniciMail;   // tarayıcının şifre yöneticisi doğru hesabı güncellesin
+  $("sdHesap").textContent = state.aktifKullaniciMail;
+  $("sdHata").hidden = true; temizSay(sdModal); sdModal.style.display = "flex";
+  setTimeout(() => $("sdMevcut").focus(), 50);
+});
+$("sdIptal").addEventListener("click", sdKapat);
+disaridanKapat(sdModal, sdKapat);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sdModal.style.display === "flex") sdKapat(); });
+$("sifreDegistirForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const eposta = state.aktifKullaniciMail, mevcut = $("sdMevcut").value, yeni = $("sdYeni").value, yeni2 = $("sdYeni2").value;
+  $("sdHata").hidden = true;
+  if (!mevcut) { sdHata("Mevcut şifrenizi girin."); return; }
+  if (yeni.length < 8) { sdHata("Yeni şifre en az 8 karakter olmalı."); return; }
+  if (yeni !== yeni2) { sdHata("Yeni şifreler birbiriyle aynı değil."); return; }
+  if (yeni === mevcut) { sdHata("Yeni şifre mevcut şifreyle aynı olamaz."); return; }
+  const btn = $("sdKaydet"); btn.disabled = true; btn.textContent = "Bekleyin…";
+  try {
+    await sifreDegistir(eposta, mevcut, yeni);
+    sdKapat();
+    showToast("Şifreniz değiştirildi.", "success");
+  } catch (err) {
+    console.warn("Şifre değiştirme:", err.code || err);
+    const k = err.code || "";
+    sdHata(k === "auth/invalid-credential" ? "Mevcut şifre hatalı."
+      : k === "auth/too-many-requests" ? "Çok fazla deneme yapıldı, biraz sonra tekrar deneyin."
+      : k === "auth/ayni-sifre" ? "Yeni şifre eskisiyle aynı olamaz."
+      : k === "auth/zayif-sifre" ? "Yeni şifre çok zayıf; harf ve rakam karıştırarak daha uzun bir şifre seçin."
+      : "Şifre değiştirilemedi. Bağlantınızı kontrol edip tekrar deneyin.");
+  } finally { btn.disabled = false; btn.textContent = "Değiştir"; }
+});
