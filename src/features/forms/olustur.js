@@ -21,7 +21,7 @@ $("olusturFormu").addEventListener("submit", async e => {
     tarih: $("ofTarih").value, firma: v("ofFirma"), sehir: $("ofSehir").value, yetkili: v("ofYetkili"), gsm: v("ofGsm"), adres: v("ofAdres"),
     cihaz: isl("cihaz"), marka: v("ofMarka"), kapasite: v("ofKapasite"), seri: v("ofSeri"), proje: v("ofProje"),
     servis: isl("servis"), basla: v("ofBasla"), bitis: v("ofBitis"), gidis: v("ofGidis"), donus: v("ofDonus"),
-    aciklama: v("ofAciklama"), p: [1,2,3,4,5,6].map(i => v("ofP" + i)), sorumlu: v("ofSorumlu"), musteri: v("ofMusteri"),
+    aciklama: v("ofAciklama"), p: [1,2,3,4,5,6].map(i => v("ofP" + i)), sorumlu: v("ofSorumlu"), musteri: v("ofMusteri"), bilgilendirme: $("ofBilgilendirme")?.checked || false,
     imza: imzaVarMi("imzaCanvas") ? document.getElementById("imzaCanvas").toDataURL("image/png") : "",
     imzaSorumlu: imzaVarMi("imzaSorumluCanvas") ? document.getElementById("imzaSorumluCanvas").toDataURL("image/png") : ""
   };

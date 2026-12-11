@@ -18,7 +18,9 @@ $("ofImza").innerHTML = fa("ofSorumlu", "Servis sorumlusu / firma yetkilisi (ad,
     `<button type="button" id="btnImzaKullan" style="background:var(--primary); color:#fff; border:none; padding:6px 12px; border-radius:4px; font-size:12px; cursor:pointer;">✍ Kayıtlı imzamı kullan</button>
      <button type="button" id="btnImzaKaydet" style="background:var(--surface); color:var(--text-main); border:1px solid var(--border); padding:6px 12px; border-radius:4px; font-size:12px; cursor:pointer;">💾 Bu imzayı kaydet</button>
      <button type="button" id="btnImzaSil" style="background:var(--surface); color:var(--text-muted); border:1px solid var(--border); padding:6px 12px; border-radius:4px; font-size:12px; cursor:pointer;">Kayıtlı imzayı sil</button>`) +
-  fa("ofMusteri", "Müşteri / firma yetkilisi (ad, soyad)") + imzaBlok("imzaCanvas", "Müşteri İmzası");
+  fa("ofMusteri", "Müşteri / firma yetkilisi (ad, soyad)") +
+  `<label class="tam bilgilendirme-onay"><input type="checkbox" id="ofBilgilendirme"><span>Müşteri, formun altındaki <b>kullanım bilgilendirmesini</b> okudu ve kullanım kılavuzunu teslim aldı</span></label>` +
+  imzaBlok("imzaCanvas", "Müşteri İmzası");
 
 const imzaDurum = {};
 
