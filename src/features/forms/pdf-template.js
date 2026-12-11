@@ -44,8 +44,8 @@ export const KULLANIM_BILGILENDIRMESI = {
     "Kazanı en az 70 °C'de çalıştırın. Daha düşük sıcaklıkta kazan içinde yoğuşma (terleme) oluşur ve zamanla korozyona yol açar.",
     "Kazana yetkisiz kişilerin müdahale etmesine izin vermeyin."
   ],
-  not: "Kullanım kılavuzunda belirtilen koşullara uyulmamasından kaynaklanan arızalar garanti kapsamı dışındadır. Kılavuzun güncel hâline kazan üzerindeki QR koddan ulaşabilirsiniz.",
-  onay: "Kullanım bilgilendirmesini okudum, kazanın kullanım kılavuzunu teslim aldım."
+  not: "Bu maddelere uyulmaması durumunda oluşan arızalar garanti kapsamı dışındadır.",
+  onay: "Kullanım bilgilendirmesini okudum ve kabul ediyorum."
 };
 
 export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
@@ -56,7 +56,13 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
   const cihazSatir = a => `<tr>${a.map(x => `<td class="ck">${esc(x)} ${kutuHTML(d.cihaz.includes(x))}</td>`).join("")}</tr>`;
   const servisHucre = x => `<td class="ck sr">${x} ${kutuHTML(d.servis.includes(x))}</td>`;
   const K = KULLANIM_BILGILENDIRMESI, sonSayfa = sayfa === toplam;
-  const kb = sonSayfa ? `<div class="kb"><b>${esc(K.baslik)}</b><div class="kb-liste">${K.maddeler.map((m, i) => `<div class="kb-m"><i>${i + 1}.</i><span>${esc(m)}</span></div>`).join("")}</div><div class="kb-not">${esc(K.not)}</div></div>` : "";
+  const madde = (m, i) => `<div class="kb-m"><i>${i + 1}</i><span>${esc(m)}</span></div>`;
+  const yari = Math.ceil(K.maddeler.length / 2);
+  const kb = sonSayfa ? `<div class="kb">
+    <div class="kb-bas"><span>KULLANIM BİLGİLENDİRMESİ</span><em>${esc(K.baslik)}</em></div>
+    <div class="kb-sutunlar"><div>${K.maddeler.slice(0, yari).map((m, i) => madde(m, i)).join("")}</div><div>${K.maddeler.slice(yari).map((m, i) => madde(m, i + yari)).join("")}</div></div>
+    <div class="kb-not">${esc(K.not)}</div>
+  </div>` : "";
   const kbOnay = sonSayfa ? `<div class="kb-onay">${esc(K.onay)}</div>` : "";
   const alan = (etiket, deger) => `<td class="fl"><div class="fx"><span>${etiket}</span><span class="fd">${kir(deger)}</span></div></td>`;
 
@@ -90,13 +96,17 @@ export function sablonHTML(d, _logoKullanilmiyor, o = {}) {
 .pf .grid-kutu{flex:1 1 0;min-height:80px;display:flex;flex-direction:column;border:1.5px solid #444;overflow:hidden}
 .pf .grid-kutu .bh{flex:0 0 auto}
 .pf .grid{flex:1 1 0;min-height:60px;overflow:hidden;padding:4px 10px;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;line-height:20px;color:#111;background-color:#fff;background-image:linear-gradient(#e2e2e2 1px,transparent 1px),linear-gradient(90deg,#ececec 1px,transparent 1px);background-size:10px 10px;background-position:0 3px}
-.pf .kb{flex:0 0 auto;border-top:1px solid #bbb;background:#fafafa;padding:5px 10px 6px;color:#666;font-size:7.6px;line-height:1.32}
-.pf .kb b{display:block;color:#555;font-size:8px;font-weight:700;margin-bottom:2px}
-.pf .kb .kb-liste{columns:2;column-gap:18px}
-.pf .kb .kb-m{display:flex;gap:3px;break-inside:avoid;margin:0 0 1px}
-.pf .kb .kb-m i{flex:0 0 12px;font-style:normal;text-align:right;color:#888}
-.pf .kb .kb-not{margin-top:3px;font-style:italic;color:#777}
-.pf .kb-onay{margin:5px 10px 0;font-size:8px;line-height:1.25;color:#666;font-style:italic;text-align:center}
+.pf .kb{flex:0 0 auto;border-top:1px solid #c9c9c9;background:#f8f8f7;padding:6px 12px 7px;color:#5f5f5f;font-size:7.4px;line-height:1.35}
+.pf .kb-bas{display:flex;align-items:baseline;gap:8px;padding-bottom:4px;margin-bottom:5px;border-bottom:1px solid #e2e2e2}
+.pf .kb-bas span{font-size:7.4px;font-weight:700;letter-spacing:.6px;color:#4a4a4a}
+.pf .kb-bas em{font-style:normal;color:#8a8a8a;font-size:7.4px}
+.pf .kb-sutunlar{display:flex;gap:16px}
+.pf .kb-sutunlar > div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pf .kb-m{display:flex;gap:5px;align-items:flex-start}
+.pf .kb-m i{flex:0 0 11px;width:11px;height:11px;box-sizing:border-box;margin-top:0;border-radius:50%;border:.8px solid #b5b5b5;background:#fff;color:#6f6f6f;font-style:normal;font-size:6.2px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.pf .kb-m span{flex:1 1 auto;min-width:0}
+.pf .kb-not{margin-top:5px;padding-top:4px;border-top:1px dashed #d6d6d6;text-align:center;color:#555;font-weight:600}
+.pf .kb-onay{margin:5px 10px 0;font-size:7.8px;line-height:1.25;color:#6a6a6a;font-style:italic;text-align:center}
 .pf .bx2{border:1.5px solid #444;border-radius:0 0 15px 15px;display:flex;flex-direction:column;min-height:122px}
 .pf .sg{display:flex;flex:1 1 auto}
 .pf .sg > div{flex:1 1 0;min-width:0;text-align:center;padding:8px 6px 0;color:#333;font-size:11.5px;line-height:1.35}
