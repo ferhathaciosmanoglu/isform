@@ -1,7 +1,7 @@
 # ENORPA Servis Saha
 
-Saha ekibinin uygulamalarını tek yerde toplayan PWA. Girişten sonra **Servis Saha ana ekranı** açılır;
-uygulamalar kart olarak listelenir. **İş Formları** bu uygulamanın içindeki modüldür (adres: `#is-formlari`),
+Saha ekibinin uygulamalarını tek yerde toplayan PWA. Giriş yapınca **İş Formları** açılır; üst bardaki ızgara düğmesi
+**uygulamalar ekranını** (adres: `#uygulamalar`) açar. İş Formları bu uygulamanın içindeki modüldür,
 diğerleri (Proje Takip, Saha Raporu, Brülör Kontrol, Brülör Takip, Adam Saat, Harcama Formu, İş Takip,
 Ürün Kılavuzları) kendi adreslerinde açılır.
 

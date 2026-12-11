@@ -37,9 +37,12 @@ async function senaryo(ad, girisli) {
   await sayfa.waitForTimeout(1200);
   let hub = null;
   if (girisli) {
-    /* Girişten sonra Servis Saha ana ekranı açılır; İş Formları kartıyla modüle geçilir */
+    /* Girişten sonra doğrudan İş Formları açılır; ızgara düğmesi uygulamalar ekranını açar, İş Formları kartı geri döner */
+    const ilk = await sayfa.evaluate(() => ({ hub: getComputedStyle(document.getElementById("hubEkrani")).display, app: getComputedStyle(document.getElementById("mainApp")).display }));
+    await sayfa.click("#btnServisSaha"); await sayfa.waitForTimeout(300);
     hub = await sayfa.evaluate(() => ({ gorunur: getComputedStyle(document.getElementById("hubEkrani")).display, kart: document.querySelectorAll("#ssListe .ss-kart").length,
       isFormlari: !!document.querySelector('#ssListe [data-uyg="is-formlari"]') }));
+    hub.ilk = ilk;
     await sayfa.click('#ssListe [data-uyg="is-formlari"]'); await sayfa.waitForTimeout(300);
     for (const n of await sayfa.$$(".nav-item")) { await n.click().catch(() => {}); await sayfa.waitForTimeout(200); }
     await sayfa.fill("#aiSoru", "merhaba").catch(() => {});
@@ -59,7 +62,8 @@ try {
   assert.equal(anon.ana, "none", "oturumsuz: ana uygulama gizli olmalı");
   const auth = await senaryo("oturumlu", true);
   assert.equal(auth.giris, "none", "oturumlu: giriş ekranı gizlenmeli");
-  assert.equal(auth.hub.gorunur, "block", "oturumlu: önce Servis Saha ana ekranı görünmeli");
+  assert.deepEqual(auth.hub.ilk, { hub: "none", app: "block" }, "oturumlu: girişte doğrudan İş Formları açılmalı");
+  assert.equal(auth.hub.gorunur, "block", "ızgara düğmesi uygulamalar ekranını açmalı");
   assert.ok(auth.hub.kart >= 9 && auth.hub.isFormlari, "ana ekranda İş Formları dahil tüm uygulama kartları olmalı");
   assert.notEqual(auth.ana, "none", "oturumlu: ana uygulama görünmeli");
   // Gerileme: kesme işareti ve ters bölü olduğu gibi görünmeli (eskiden "Ali\\'nin" çıkıyordu)
