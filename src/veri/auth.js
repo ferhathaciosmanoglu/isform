@@ -67,14 +67,13 @@ export async function sendPasswordResetEmail(_auth, eposta) {
   if (error) throw hataYap(error);
 }
 
-/* Giriş ekranından şifre değiştirme: önce mevcut şifreyle giriş yapılır (kimlik doğrulanır), sonra yeni şifre yazılır.
-   Yeni şifre kaydedilemezse açılan oturum kapatılır; kullanıcı eski şifresiyle devam eder. */
+/* Şifre değiştirme (oturum açıkken): mevcut şifre yeniden doğrulanır, sonra yeni şifre yazılır.
+   Yeni şifre kaydedilemezse oturum açık kalır; kullanıcı eski şifresiyle devam eder. */
 export async function sifreDegistir(eposta, mevcut, yeni) {
   const g = await supabase.auth.signInWithPassword({ email: eposta, password: mevcut });
   if (g.error) throw hataYap(g.error);
   const { error } = await supabase.auth.updateUser({ password: yeni });
   if (error) {
-    await supabase.auth.signOut();
     const e = hataYap(error);
     if (error.code === "same_password") e.code = "auth/ayni-sifre";
     if (error.code === "weak_password") e.code = "auth/zayif-sifre";
